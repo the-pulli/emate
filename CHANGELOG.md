@@ -2,6 +2,16 @@
 
 All notable changes to `emate` will be documented in this file.
 
+## v2.2.0 - 2026-12-31
+
+### Security
+
+- Flags given as text are on only for `yes`, `true`, `on` and `1`. Before, every non-empty text counted, so `send_now => 'no'` sent the mail at once.
+- The body goes through `printf`, not `echo`, which on macOS cut the text off at `\c` and rewrote `\n` and `\t`.
+- Line breaks in the subject, a header name or a header value throw `InvalidArgumentException`.
+
+`debug()` now starts with `printf '%s\n' '…'`.
+
 ## v2.1.4 - 2026-06-08
 
 ### Fix attachments being swallowed by variadic flags
@@ -80,12 +90,12 @@ See [UPGRADE.md](UPGRADE.md) for migration details.
 
 ### What's Changed
 
-* Bump dependabot/fetch-metadata from 2.3.0 to 2.4.0 by @dependabot[bot] in https://github.com/the-pulli/emate/pull/3
-* Bump stefanzweifel/git-auto-commit-action from 5 to 6 by @dependabot[bot] in https://github.com/the-pulli/emate/pull/4
-* Bump aglipanci/laravel-pint-action from 2.5 to 2.6 by @dependabot[bot] in https://github.com/the-pulli/emate/pull/5
-* Bump actions/checkout from 4 to 5 by @dependabot[bot] in https://github.com/the-pulli/emate/pull/6
-* Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot[bot] in https://github.com/the-pulli/emate/pull/7
-* Bump actions/checkout from 5 to 6 by @dependabot[bot] in https://github.com/the-pulli/emate/pull/8
+* Bump dependabot/fetch-metadata from 2.3.0 to 2.4.0 by @dependabot\[bot\] in https://github.com/the-pulli/emate/pull/3
+* Bump stefanzweifel/git-auto-commit-action from 5 to 6 by @dependabot\[bot\] in https://github.com/the-pulli/emate/pull/4
+* Bump aglipanci/laravel-pint-action from 2.5 to 2.6 by @dependabot\[bot\] in https://github.com/the-pulli/emate/pull/5
+* Bump actions/checkout from 4 to 5 by @dependabot\[bot\] in https://github.com/the-pulli/emate/pull/6
+* Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot\[bot\] in https://github.com/the-pulli/emate/pull/7
+* Bump actions/checkout from 5 to 6 by @dependabot\[bot\] in https://github.com/the-pulli/emate/pull/8
 
 **Full Changelog**: https://github.com/the-pulli/emate/compare/v1.0.6...v1.1.0
 
@@ -101,7 +111,7 @@ See [UPGRADE.md](UPGRADE.md) for migration details.
 
 ### What's Changed
 
-* Bump aglipanci/laravel-pint-action from 2.4 to 2.5 by @dependabot[bot] in https://github.com/the-pulli/emate/pull/2
+* Bump aglipanci/laravel-pint-action from 2.4 to 2.5 by @dependabot\[bot\] in https://github.com/the-pulli/emate/pull/2
 
 **Full Changelog**: https://github.com/the-pulli/emate/compare/v1.0.2...v1.0.3
 
