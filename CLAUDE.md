@@ -22,11 +22,11 @@ The library is a single final class `Pulli\Emate\Emate` using a builder/fluent p
 
 - **Factory method:** `Emate::from(array $options)` — private constructor forces use of this static factory
 - **Output:** `mail()` executes the shell command; `debug()` returns it as a string without executing
-- **Command structure:** Generates `echo 'body' | $HOME/bin/emate mailto [FLAGS] [FILES]`
+- **Command structure:** Generates `printf '%s\n' 'body' | $HOME/bin/emate mailto [FLAGS] [FILES]`
 
 Key internal flow:
 1. `commandString()` orchestrates full command assembly
-2. `preamble()` builds the echo pipe prefix
+2. `preamble()` builds the printf pipe prefix
 3. `normalFlags()` builds `--to`, `--cc`, `--bcc`, `--subject`, `--from`, `--replyto`
 4. `filesFlag()` formats file paths with `escapeshellarg()`
 5. `booleanFlags()` handles `--send-now`, `--encrypt`/`--noencrypt`, `--sign`/`--nosign`
