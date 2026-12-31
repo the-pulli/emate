@@ -306,7 +306,7 @@ $command = Emate::from([
 ])->debug();
 
 echo $command;
-// echo 'Hello' | $HOME/bin/emate mailto --to 'recipient@example.com' --subject 'Test' --from 'sender@example.com' --noencrypt --nosign
+// printf '%s\n' 'Hello' | $HOME/bin/emate mailto --to 'recipient@example.com' --subject 'Test' --from 'sender@example.com' --noencrypt --nosign
 ```
 
 ## Options Reference
@@ -321,13 +321,17 @@ echo $command;
 | `bcc` | `string\|array\|Address` | `[]` | BCC recipient(s) |
 | `reply_to` | `string\|Address` | `''` | Reply-to address |
 | `files` | `string\|array` | `[]` | File path(s) to attach |
-| `markdown` | `bool\|string` | `false` | Render body as Markdown (`true`, `'yes'`, `'true'`) |
-| `encrypt` | `bool\|string` | `false` | Encrypt the message (`true`, `'yes'`, `'true'`) |
-| `sign` | `bool\|string` | `false` | Sign the message (`true`, `'yes'`, `'true'`) |
-| `send_now` | `bool\|string` | `false` | Send immediately (`true`, `'yes'`, `'true'`) |
+| `markdown` | `bool\|string` | `false` | Render body as Markdown (`true`, `'yes'`, `'true'`, `'on'`, `'1'`) |
+| `encrypt` | `bool\|string` | `false` | Encrypt the message (`true`, `'yes'`, `'true'`, `'on'`, `'1'`) |
+| `sign` | `bool\|string` | `false` | Sign the message (`true`, `'yes'`, `'true'`, `'on'`, `'1'`) |
+| `send_now` | `bool\|string` | `false` | Send immediately (`true`, `'yes'`, `'true'`, `'on'`, `'1'`) |
 | `encryption_mode` | `string\|EncryptionMode` | `'openpgp'` | Encryption mode: `'openpgp'` or `'smime'` |
 | `signature` | `string` | `''` | Signature text or `'uuid:<uuid>'` to reference an existing signature |
 | `headers` | `array` | `[]` | Arbitrary headers formatted as `'Name: Value'` strings |
+
+Flags given as strings are on for `'yes'`, `'true'`, `'on'` and `'1'` (any case) only. Any other string, such as `'no'`, `'false'`, `'0'` or an empty string, leaves the flag off.
+
+The subject and header names and values must be single lines: a line break throws an `InvalidArgumentException`.
 
 ## Testing
 

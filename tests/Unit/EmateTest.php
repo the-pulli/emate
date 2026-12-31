@@ -20,7 +20,7 @@ it('can send a mail with one recipient and simple body', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
 });
 
 it('can send a mail with a recipient with spaces and dot and simple body', function () {
@@ -32,7 +32,7 @@ it('can send a mail with a recipient with spaces and dot and simple body', funct
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"Dr. PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"Dr. PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
 });
 
 it('can send a mail with one recipient and simple body and quoted name', function () {
@@ -44,7 +44,7 @@ it('can send a mail with one recipient and simple body and quoted name', functio
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"The PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"The PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
 });
 
 it('can send a mail with one recipient and markdown body', function () {
@@ -57,7 +57,7 @@ it('can send a mail with one recipient and markdown body', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello **bold**' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign --markup 'markdown'");
+        ->toBe("printf '%s\\n' 'Hello **bold**' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign --markup 'markdown'");
 });
 
 it('can send a mail with umlaute in body', function () {
@@ -70,7 +70,7 @@ it('can send a mail with umlaute in body', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello äüö' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign --markup 'markdown'");
+        ->toBe("printf '%s\\n' 'Hello äüö' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign --markup 'markdown'");
 });
 
 it('can send a mail with one recipient as symfony address object with reply_to', function () {
@@ -83,7 +83,7 @@ it('can send a mail with one recipient as symfony address object with reply_to',
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --replyto '\"l33tdump.com\" <wtf@l33tdump.com>' --noencrypt --nosign");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --replyto '\"l33tdump.com\" <wtf@l33tdump.com>' --noencrypt --nosign");
 });
 
 it('raises an exception, if one pass an invalid argument for files', function () {
@@ -119,7 +119,7 @@ it('can send a multiline message to more than one recipient', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello\n\nWith two new lines' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --to '\"Notifications\" <notfications@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
+        ->toBe("printf '%s\\n' 'Hello\n\nWith two new lines' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --to '\"Notifications\" <notfications@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
 });
 
 it('can send a multiline message to two recipients as array', function () {
@@ -131,7 +131,7 @@ it('can send a multiline message to two recipients as array', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello\n\nWith two new lines' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --to '\"Notifications\" <notfications@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
+        ->toBe("printf '%s\\n' 'Hello\n\nWith two new lines' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --to '\"Notifications\" <notfications@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
 });
 
 it('can send a multiline message with single quotes to more than one recipient', function () {
@@ -143,7 +143,7 @@ it('can send a multiline message with single quotes to more than one recipient',
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello\n\n'\\''With two new lines'\\''' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --to '\"Notifications\" <notfications@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
+        ->toBe("printf '%s\\n' 'Hello\n\n'\\''With two new lines'\\''' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --to '\"Notifications\" <notfications@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
 });
 
 it('can send an encrypted message to one recipient with default encryption mode (openpgp)', function () {
@@ -156,7 +156,7 @@ it('can send an encrypted message to one recipient with default encryption mode 
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --encrypt --nosign --openpgp");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --encrypt --nosign --openpgp");
 });
 
 it('can send an encrypted message to one recipient with mime encryption', function () {
@@ -170,7 +170,7 @@ it('can send an encrypted message to one recipient with mime encryption', functi
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --encrypt --nosign --smime");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --encrypt --nosign --smime");
 });
 
 it('can send an encrypted message to one recipient with mime encryption as capitalized parameter', function () {
@@ -184,7 +184,7 @@ it('can send an encrypted message to one recipient with mime encryption as capit
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --encrypt --nosign --smime");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --encrypt --nosign --smime");
 });
 
 it('can send a signed message to one recipient', function () {
@@ -197,7 +197,7 @@ it('can send a signed message to one recipient', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --sign --openpgp");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --sign --openpgp");
 });
 
 it('can send an encrypted and signed message to one recipient', function () {
@@ -211,7 +211,7 @@ it('can send an encrypted and signed message to one recipient', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --encrypt --sign --openpgp");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --encrypt --sign --openpgp");
 });
 
 it('can send a simple message with two files attached', function () {
@@ -224,7 +224,7 @@ it('can send a simple message with two files attached', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign -- '/home/rainbow.txt' '/home/pride.txt'");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign -- '/home/rainbow.txt' '/home/pride.txt'");
 });
 
 it('can send a simple message with two files passed as array', function () {
@@ -237,7 +237,7 @@ it('can send a simple message with two files passed as array', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign -- '/home/rainbow.txt' '/home/pride.txt'");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign -- '/home/rainbow.txt' '/home/pride.txt'");
 });
 
 it('can send a simple message with no files passed as an empty array', function () {
@@ -250,7 +250,7 @@ it('can send a simple message with no files passed as an empty array', function 
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
 });
 
 it('can send a simple message with two files passed as associative array', function () {
@@ -263,7 +263,7 @@ it('can send a simple message with two files passed as associative array', funct
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign -- '/home/rainbow.txt' '/home/pride.txt'");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign -- '/home/rainbow.txt' '/home/pride.txt'");
 });
 
 it('can send a mail with cc recipients as string', function () {
@@ -276,7 +276,7 @@ it('can send a mail with cc recipients as string', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --cc 'cc@example.com' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --cc 'cc@example.com' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
 });
 
 it('can send a mail with cc recipients as array', function () {
@@ -289,7 +289,7 @@ it('can send a mail with cc recipients as array', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --cc 'cc1@example.com' --cc 'cc2@example.com' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --cc 'cc1@example.com' --cc 'cc2@example.com' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
 });
 
 it('can send a mail with cc recipients as Address objects', function () {
@@ -302,7 +302,7 @@ it('can send a mail with cc recipients as Address objects', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --cc '\"CC User\" <cc@example.com>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --cc '\"CC User\" <cc@example.com>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
 });
 
 it('can send a mail with bcc recipients as string', function () {
@@ -315,7 +315,7 @@ it('can send a mail with bcc recipients as string', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --bcc 'bcc@example.com' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --bcc 'bcc@example.com' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
 });
 
 it('can send a mail with bcc recipients as array', function () {
@@ -328,7 +328,7 @@ it('can send a mail with bcc recipients as array', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --bcc 'bcc1@example.com' --bcc 'bcc2@example.com' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --bcc 'bcc1@example.com' --bcc 'bcc2@example.com' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
 });
 
 it('can send a mail with bcc recipients as Address objects', function () {
@@ -341,7 +341,7 @@ it('can send a mail with bcc recipients as Address objects', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --bcc '\"BCC User\" <bcc@example.com>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --bcc '\"BCC User\" <bcc@example.com>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
 });
 
 it('can send a mail with send_now flag as true', function () {
@@ -354,7 +354,7 @@ it('can send a mail with send_now flag as true', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --send-now --noencrypt --nosign");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --send-now --noencrypt --nosign");
 });
 
 it('can send a mail with send_now flag as yes string', function () {
@@ -367,7 +367,7 @@ it('can send a mail with send_now flag as yes string', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --send-now --noencrypt --nosign");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --send-now --noencrypt --nosign");
 });
 
 it('can send a mail with send_now flag as true string', function () {
@@ -380,7 +380,7 @@ it('can send a mail with send_now flag as true string', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --send-now --noencrypt --nosign");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --send-now --noencrypt --nosign");
 });
 
 it('does not send now when send_now is false', function () {
@@ -393,7 +393,7 @@ it('does not send now when send_now is false', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
 });
 
 it('can send a mail with reply_to as plain string', function () {
@@ -406,7 +406,7 @@ it('can send a mail with reply_to as plain string', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --replyto 'reply@example.com' --noencrypt --nosign");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --replyto 'reply@example.com' --noencrypt --nosign");
 });
 
 it('can send a signed message with mime encryption mode', function () {
@@ -420,7 +420,7 @@ it('can send a signed message with mime encryption mode', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --sign --smime");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --sign --smime");
 });
 
 it('can send an encrypted message with encrypt as yes string', function () {
@@ -433,7 +433,7 @@ it('can send an encrypted message with encrypt as yes string', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --encrypt --nosign --openpgp");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --encrypt --nosign --openpgp");
 });
 
 it('can send a signed message with sign as true string', function () {
@@ -446,7 +446,7 @@ it('can send a signed message with sign as true string', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --sign --openpgp");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --sign --openpgp");
 });
 
 it('can send a mail with a single file as string', function () {
@@ -459,7 +459,7 @@ it('can send a mail with a single file as string', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign -- '/home/rainbow.txt'");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign -- '/home/rainbow.txt'");
 });
 
 it('properly escapes shell special characters in body', function () {
@@ -471,7 +471,7 @@ it('properly escapes shell special characters in body', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello \$USER `whoami` \$(id)' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
+        ->toBe("printf '%s\\n' 'Hello \$USER `whoami` \$(id)' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
 });
 
 it('can use EncryptionMode enum directly', function () {
@@ -485,7 +485,7 @@ it('can use EncryptionMode enum directly', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --encrypt --nosign --smime");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --encrypt --nosign --smime");
 });
 
 it('can send a mail with markdown as truthy string yes', function () {
@@ -498,7 +498,7 @@ it('can send a mail with markdown as truthy string yes', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello **bold**' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign --markup 'markdown'");
+        ->toBe("printf '%s\\n' 'Hello **bold**' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign --markup 'markdown'");
 });
 
 it('can compose a mail using fluent builder', function () {
@@ -510,7 +510,7 @@ it('can compose a mail using fluent builder', function () {
         ->debug();
 
     expect($command)
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign");
 });
 
 it('can compose a mail with encrypt using fluent builder', function () {
@@ -523,7 +523,7 @@ it('can compose a mail with encrypt using fluent builder', function () {
         ->debug();
 
     expect($command)
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --encrypt --nosign --openpgp");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --encrypt --nosign --openpgp");
 });
 
 it('can compose a mail with sign using fluent builder', function () {
@@ -536,7 +536,7 @@ it('can compose a mail with sign using fluent builder', function () {
         ->debug();
 
     expect($command)
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --sign --openpgp");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --sign --openpgp");
 });
 
 it('can compose a mail with sendNow using fluent builder', function () {
@@ -549,7 +549,7 @@ it('can compose a mail with sendNow using fluent builder', function () {
         ->debug();
 
     expect($command)
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --send-now --noencrypt --nosign");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --send-now --noencrypt --nosign");
 });
 
 it('can compose a mail with markdown using fluent builder', function () {
@@ -562,7 +562,7 @@ it('can compose a mail with markdown using fluent builder', function () {
         ->debug();
 
     expect($command)
-        ->toBe("echo 'Hello **bold**' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign --markup 'markdown'");
+        ->toBe("printf '%s\\n' 'Hello **bold**' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign --markup 'markdown'");
 });
 
 it('can compose a mail with encryption mode using fluent builder', function () {
@@ -576,7 +576,7 @@ it('can compose a mail with encryption mode using fluent builder', function () {
         ->debug();
 
     expect($command)
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --encrypt --nosign --smime");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --encrypt --nosign --smime");
 });
 
 it('can compose a mail with cc, bcc, files, and replyTo using fluent builder', function () {
@@ -592,7 +592,7 @@ it('can compose a mail with cc, bcc, files, and replyTo using fluent builder', f
         ->debug();
 
     expect($command)
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --cc 'cc@example.com' --bcc 'bcc@example.com' --subject 'Test' --from 'the@l33tdump.com' --replyto 'reply@example.com' --noencrypt --nosign -- '/home/rainbow.txt'");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --cc 'cc@example.com' --bcc 'bcc@example.com' --subject 'Test' --from 'the@l33tdump.com' --replyto 'reply@example.com' --noencrypt --nosign -- '/home/rainbow.txt'");
 });
 
 it('places attachments after all flags so late options are still parsed by emate', function () {
@@ -606,7 +606,7 @@ it('places attachments after all flags so late options are still parsed by emate
         ->debug();
 
     expect($command)
-        ->toBe("echo 'Hello **bold**' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign --markup 'markdown' -- '/home/rainbow.txt'");
+        ->toBe("printf '%s\\n' 'Hello **bold**' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign --markup 'markdown' -- '/home/rainbow.txt'");
 });
 
 it('can send a mail with a signature', function () {
@@ -619,7 +619,7 @@ it('can send a mail with a signature', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign --signature 'Best regards, PuLLi'");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign --signature 'Best regards, PuLLi'");
 });
 
 it('can send a mail with a signature uuid', function () {
@@ -632,7 +632,7 @@ it('can send a mail with a signature uuid', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign --signature 'uuid:12345-abcde'");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign --signature 'uuid:12345-abcde'");
 });
 
 it('can send a mail with custom headers', function () {
@@ -645,7 +645,7 @@ it('can send a mail with custom headers', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign --header 'X-Priority: 1' --header 'X-Custom: value'");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign --header 'X-Priority: 1' --header 'X-Custom: value'");
 });
 
 it('can compose a mail with signature using fluent builder', function () {
@@ -658,7 +658,7 @@ it('can compose a mail with signature using fluent builder', function () {
         ->debug();
 
     expect($command)
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign --signature 'Best regards, PuLLi'");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign --signature 'Best regards, PuLLi'");
 });
 
 it('can compose a mail with headers using fluent builder', function () {
@@ -672,7 +672,7 @@ it('can compose a mail with headers using fluent builder', function () {
         ->debug();
 
     expect($command)
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign --header 'X-Priority: 1' --header 'X-Custom: value'");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --noencrypt --nosign --header 'X-Priority: 1' --header 'X-Custom: value'");
 });
 
 it('preserves umlauts in recipient name', function () {
@@ -710,5 +710,68 @@ it('can send a mail with encryption_mode smime as string', function () {
     ];
 
     expect(emate($options))
-        ->toBe("echo 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --encrypt --nosign --smime");
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to '\"PuLLi\" <the@pulli.dev>' --subject 'Test' --from 'the@l33tdump.com' --encrypt --nosign --smime");
+});
+
+it('leaves a flag off for a string that does not mean yes', function (bool|string $value) {
+    $command = Emate::from([
+        'to' => 'the@pulli.dev',
+        'subject' => 'Test',
+        'body' => 'Hello',
+        'send_now' => $value,
+        'encrypt' => $value,
+        'sign' => $value,
+        'markdown' => $value,
+    ])->debug();
+
+    expect($command)
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to 'the@pulli.dev' --subject 'Test' --noencrypt --nosign");
+})->with(['no', 'No', 'false', 'FALSE', 'off', '0', '', 'maybe', false]);
+
+it('switches a flag on for the documented values', function (bool|string $value) {
+    $command = Emate::compose()
+        ->to('the@pulli.dev')
+        ->body('Hello')
+        ->sendNow($value)
+        ->encrypt($value)
+        ->sign($value)
+        ->markdown($value)
+        ->debug();
+
+    expect($command)
+        ->toBe("printf '%s\\n' 'Hello' | \$HOME/bin/emate mailto --to 'the@pulli.dev' --send-now --encrypt --sign --markup 'markdown' --openpgp");
+})->with(['yes', 'Yes', 'true', 'TRUE', 'on', '1', true]);
+
+it('pipes the body through printf so the shell keeps backslashes', function () {
+    $body = 'Path C:\new\table, then \c and the rest';
+    $command = Emate::compose()->to('the@pulli.dev')->body($body)->debug();
+
+    expect($command)->toStartWith("printf '%s\\n' ")->not->toContain('echo ');
+
+    // What the shell hands to emate on stdin.
+    $shellPart = strstr($command, ' | $HOME/bin/emate', true);
+
+    expect(shell_exec('/bin/sh -c '.escapeshellarg($shellPart)))->toBe($body."\n");
+});
+
+it('refuses line breaks in a header and in the subject', function (Closure $build) {
+    expect($build)->toThrow(InvalidArgumentException::class, 'must not contain line breaks');
+})->with([
+    'header value' => [fn () => Emate::compose()->header('X-Priority', "1\r\nBcc: other@example.com")],
+    'header value with LF' => [fn () => Emate::compose()->header('X-Priority', "1\nBcc: other@example.com")],
+    'header name' => [fn () => Emate::compose()->header("X-A: 1\rBcc", 'other@example.com')],
+    'subject' => [fn () => Emate::compose()->subject("Test\r\nBcc: other@example.com")],
+    'headers option' => [fn () => Emate::from(['headers' => ["X-Priority: 1\nBcc: other@example.com"]])],
+    'subject option' => [fn () => Emate::from(['subject' => "Test\nBcc: other@example.com"])],
+]);
+
+it('accepts single-line headers and subjects', function () {
+    $command = Emate::compose()
+        ->to('the@pulli.dev')
+        ->subject('Re: Test')
+        ->body('Hello')
+        ->header('X-Priority', '1')
+        ->debug();
+
+    expect($command)->toContain("--subject 'Re: Test'")->toContain("--header 'X-Priority: 1'");
 });

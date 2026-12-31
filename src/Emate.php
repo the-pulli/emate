@@ -10,8 +10,6 @@ use Symfony\Component\Mime\Address;
 
 final class Emate
 {
-    private static array $truthyValues = ['yes', 'true', true];
-
     private static string $symlinkTarget = '/Applications/MailMate.app/Contents/Resources/emate';
 
     private string $body = '';
@@ -65,6 +63,12 @@ final class Emate
         $this->headers = $options['headers'] ?? [];
         $encryptionMode = $options['encryption_mode'] ?? 'openpgp';
         $this->encryptionMode = $this->resolveEncryptionMode($encryptionMode);
+
+        $this->assertSingleLine($this->subject, 'subject');
+
+        foreach ($this->headers as $header) {
+            $this->assertSingleLine((string) $header, 'header');
+        }
     }
 
     public static function from(array $options = []): self
@@ -98,8 +102,12 @@ final class Emate
         return $this;
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     public function subject(string $subject): self
     {
+        $this->assertSingleLine($subject, 'subject');
         $this->subject = $subject;
 
         return $this;
@@ -178,8 +186,13 @@ final class Emate
         return $this;
     }
 
+    /**
+     * @throws InvalidArgumentException
+     */
     public function header(string $name, string $value): self
     {
+        $this->assertSingleLine($name, 'header name');
+        $this->assertSingleLine($value, 'header value');
         $this->headers[] = "$name: $value";
 
         return $this;
@@ -241,7 +254,8 @@ final class Emate
 
     private function preamble(): string
     {
-        return 'echo '.$this->escapeArg($this->body).' | $HOME/bin/emate mailto';
+        // printf, not echo: /bin/sh's echo interprets backslashes on macOS ("\c" cuts the body off there).
+        return "printf '%s\\n' ".$this->escapeArg($this->body).' | $HOME/bin/emate mailto';
     }
 
     private function normalFlags(): string
@@ -287,14 +301,14 @@ final class Emate
         ];
 
         return implode('', array_map(
-            fn (array $value) => in_array($value['value'], self::$truthyValues) ? $value['truthy_flag'] : $value['falsy_flag'],
+            fn (array $value) => $this->isTruthy($value['value']) ? $value['truthy_flag'] : $value['falsy_flag'],
             $flags,
         ));
     }
 
     private function markdownFlag(): string
     {
-        return in_array($this->markdown, self::$truthyValues) ? " --markup 'markdown'" : '';
+        return $this->isTruthy($this->markdown) ? " --markup 'markdown'" : '';
     }
 
     private function signatureFlag(): string
@@ -312,7 +326,32 @@ final class Emate
 
     private function encryptionModeFlag(): string
     {
-        return $this->encrypt || $this->sign ? " --{$this->encryptionMode->value}" : '';
+        return $this->isTruthy($this->encrypt) || $this->isTruthy($this->sign) ? " --{$this->encryptionMode->value}" : '';
+    }
+
+    /**
+     * A flag is on for true and for the strings "yes", "true", "on" and "1" (any case).
+     * Every other value, such as "no", "false", "0" or an empty string, leaves it off.
+     */
+    private function isTruthy(mixed $value): bool
+    {
+        if (is_bool($value)) {
+            return $value;
+        }
+
+        return is_scalar($value) && filter_var(trim((string) $value), FILTER_VALIDATE_BOOL);
+    }
+
+    /**
+     * A line break in a header or the subject could add further headers to the mail.
+     *
+     * @throws InvalidArgumentException
+     */
+    private function assertSingleLine(string $value, string $what): void
+    {
+        if (preg_match('/[\r\n]/', $value) === 1) {
+            throw new InvalidArgumentException("The $what must not contain line breaks.");
+        }
     }
 
     /**
